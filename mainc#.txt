@@ -1,0 +1,39 @@
+using System.Diagnostics;
+using System.Linq;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ZodiacSignChecker 
+{
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            CheckZodiac();
+            Console.ReadLine();
+        }
+
+        private static void CheckZodiac()
+        {
+            // Get birth day and month from user
+            Console.WriteLine("What day of the month were you born ?");
+            int day = Convert.ToInt32(Console.ReadLine());
+
+            Console.WriteLine("What month were you born in ?");
+            string month = Console.ReadLine();
+
+            // Gemini: May 22 - June 21
+            if ((month == "May" && day >= 22) || (month == "June" && day <= 21)) 
+            {
+                Console.WriteLine("Unfortunately you are a Gemini.");
+            }
+            else
+            {
+                Console.WriteLine("Great,you are not a Gemini!");
+            }
+        }
+    }
+
+}
